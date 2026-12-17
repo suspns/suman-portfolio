@@ -10,13 +10,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  q('.avatar').onclick=()=>{const s=show('Suman Mandal');const img=el('img');img.src='assets/sm.svg';img.className='headshot';img.alt='SM monogram';s.before(img)}
  const stack=[
-   ['HTML','html5','HTML gives this portfolio its structure, from project previews to the contact form.'],
+   ['HTML','html5','HTML gives this portfolio its structure, from project previews to navigation.'],
    ['CSS','css3','CSS adapts the layout to different screens and powers the light and dark themes.'],
    ['JavaScript','javascript','JavaScript controls the interactive demos, ambient audio and animated star field.'],
-   ['TypeScript','typescript','TypeScript powers the server routes that load GitHub activity and handle project enquiries.'],
+   ['TypeScript','typescript','I use TypeScript to build the interactive map editor in Atlasloom.'],
    ['Python','python','HolyChat uses Python and Flask to handle sessions and messaging on the server.'],
    ['Java','java','Tapwing uses Java to manage voice sessions, interpret commands and display floating controls.'],
-   ['SQL','sql','SQL stores contact form submissions and retrieves messages for the private inbox.'],
+   ['SQL','sql','I use SQL to organize conversation records in my messaging projects.'],
    ['Bash','bash','Bash scripts build the Tapwing APK and run tests for voice commands.'],
    ['Groovy','groovy','Tapwing uses Groovy in its Gradle build files to configure Android versions and dependencies.'],
    ['Android','android','Tapwing uses Android intents and media controls to launch apps and manage playback.'],
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  for(const [name,icon,info] of stack){
    const b=el('button'),img=el('img');
-   img.alt='';img.width=26;img.height=26;img.src='/assets/tech/'+icon+'.svg';
+   img.alt='';img.width=26;img.height=26;img.src='assets/tech/'+icon+'.svg';
    b.type='button';b.setAttribute('aria-controls','explain');b.append(img,name);
    b.onclick=()=>selectTool(b,info);
    group.append(b)
