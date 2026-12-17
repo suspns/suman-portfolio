@@ -37,13 +37,10 @@
 #explain{min-height:2em}
 .activity{border-top:1px solid var(--line);padding:65px 0 86px}
 #calendar{margin-bottom:24px}
-#calendar a,#repos>a:only-child,#inbox{color:var(--lav)}
+#calendar a,#inbox{color:var(--lav)}
 #days{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:16px}
 #days i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}
 #days i[data-level="1"]{background:#583a85}#days i[data-level="2"]{background:#7944b6}#days i[data-level="3"]{background:#a06cf4}#days i[data-level="4"]{background:#c6a5fe}
-#repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#repos a{border:1px solid var(--line);padding:17px;border-radius:14px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;background:var(--surface)}
-#repos a:hover{border-color:var(--lav)}#repos a:only-child{grid-column:1/-1}
 :root{--surface:#100f1b}
 .try>div{margin:12px 0 0}.try button{font-size:.9rem;padding:8px 13px}.try{margin:16px 0}.try output,#progress{display:block;margin-top:12px}
 .map[data-color=ivory] .poster:last-child{background:#f9f4e8;color:#29303a}.map[data-color=ivory] .poster:last-child:before{filter:invert(1);mix-blend-mode:multiply}
@@ -108,5 +105,30 @@ nav{left:50%}.avatar{width:62px;height:62px}.intro .social{gap:7px}.intro .socia
 .relay-message.reply{justify-self:end;background:#476cff;border-radius:2.6cqw 2.6cqw .5cqw 2.6cqw}
 .relay-typing{gap:1cqw}.relay-typing i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#c1d9ff}
 
-[data-owner-link][hidden]{display:none!important}
-.btn + [data-owner-link],.activity [data-owner-link]{display:flex;width:fit-content;margin-block:12px}
+.repo-controls,.repo-top,.repo-meta,.repo-controls button,.repo-badge,.repo-meta>*{display:flex;align-items:center}
+.repo-controls{gap:5px;margin:30px 0 18px;flex-wrap:wrap}
+.repo-controls button{color:var(--muted);padding:8px 14px;border-radius:24px;gap:8px;font-size:.92rem;font-weight:550;border:1px solid transparent}
+.repo-controls span{font-size:.82em;font-weight:600}
+.repo-controls button[aria-pressed=true]{background:#9459ee1a;color:var(--lav);border-color:#976ef676}
+.repo-controls button:hover{color:var(--lav)}
+#repos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo-card{position:relative;display:flex;flex-direction:column;padding:21px;gap:13px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color .2s}
+.repo-card:hover,.repo-card:focus-within{border-color:var(--lav)}
+#repos:not([data-view=private]) .repo-card:first-child{grid-column:1/-1;background:linear-gradient(112deg,#965eff1a,transparent 80%),var(--surface)}
+.repo-top{gap:11px;line-height:1.3}
+.repo-top strong{font-size:1.07rem;font-weight:630;letter-spacing:-.025em;overflow-wrap:anywhere}
+.repo-logo{display:grid;place-items:center;width:35px;height:35px;flex:none;background:#9275df19;border-radius:10px;color:var(--lav)}
+.repo-logo img,.repo-logo svg{width:22px;height:22px}
+.repo-badge{margin-left:auto;gap:4px;padding:4px 9px;color:var(--muted);font-weight:500;font-size:.76rem;border-radius:16px;border:1px solid var(--line)}
+[data-access=public] .repo-badge{color:#75e4bc;background:#40cd9110;border-color:#40cd9150}
+[data-theme=light] [data-access=public] .repo-badge{color:#086447}
+.repo-badge svg,.repo-meta svg{width:14px;height:14px}
+.activity .repo-card p{font-size:.94rem;line-height:1.55;margin:0}
+.repo-meta{gap:13px;margin-top:auto;padding-top:7px;color:var(--muted);font-size:.85rem;line-height:1.6}
+.repo-meta>*{gap:5px}
+.repo-meta :is(a,button){margin-left:auto;color:var(--lav);font-weight:550}
+.repo-meta :is(a,button):after{content:"";position:absolute;inset:0;border-radius:18px}
+@media(min-width:981px){#repos:not([data-view=private]) .repo-card:first-child{display:grid;grid-template-columns:1fr auto;gap:8px 22px}#repos:not([data-view=private]) .repo-card:first-child .repo-meta{grid-column:2;grid-row:1/3;margin:auto;gap:22px;padding:0}}
+@media(max-width:1150px){#repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){#repos{grid-template-columns:1fr;gap:12px}.repo-card{padding:17px;gap:10px}.repo-controls button{font-size:.87rem;padding:8px 11px;gap:6px}.repo-top strong{font-size:1rem}.repo-controls{margin-top:22px}}
+@media(max-width:370px){.repo-controls button{padding:8px 7px}.repo-top{gap:7px}.repo-logo{width:29px;height:29px}.repo-card{padding:14px}.repo-badge{padding:4px 6px}}

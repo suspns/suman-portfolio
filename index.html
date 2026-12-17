@@ -24,6 +24,12 @@
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+<symbol id="repo-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="repo-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="repo-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="repo-star" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z"/></symbol>
+<symbol id="repo-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></symbol>
+<symbol id="repo-film" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M7 3v18M17 3v18M2 9h5m10 0h5M2 15h5m10 0h5"/></symbol>
 </svg>
 <a class="skip" href="#projects">Skip to projects</a>
 <header>
@@ -124,7 +130,17 @@
  <div class="skills"><details open><summary>Web development<svg><use href="#plus"/></svg></summary><p>Responsive interfaces, interactive maps, browser-based design tools and progressive web apps.</p></details><details><summary>Android development<svg><use href="#plus"/></svg></summary><p>Java, Android intents, on-device speech recognition with Vosk and app prototypes built with Capacitor.</p></details><details><summary>Visual storytelling<svg><use href="#plus"/></svg></summary><p>Short documentaries, paper-cut animation and video editing for vertical screens.</p></details></div>
 </section>
 <div class="wrap tools" aria-label="Technology stack"><h3 id="tools-heading">Languages &amp; tools</h3><div id="stack" role="group" aria-labelledby="tools-heading"></div><p id="explain" aria-live="polite"></p></div>
-<div class="wrap activity"><div class="sectiontop"><h2>On GitHub<span>.</span></h2><a class="btn" target="_blank" rel="noopener" href="https://github.com/suspns">@suspns</a></div><div id="calendar"></div><div id="repos"><a href="https://github.com/suspns?tab=repositories">Browse public repositories</a></div></div>
+<div class="wrap activity" id="github">
+ <div class="sectiontop"><h2>On GitHub<span>.</span></h2><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/suspns">@suspns</a></div>
+ <div id="calendar"></div>
+ <div class="repo-controls" role="group" aria-label="Filter repositories">
+  <button data-visibility="all" aria-pressed="true">All <span>7</span></button>
+  <button data-visibility="public" aria-pressed="false">Public <span>1</span></button>
+  <button data-visibility="private" aria-pressed="false">Private <span>6</span></button>
+ </div>
+ <ul id="repos" aria-label="GitHub repositories"></ul>
+ <noscript><a href="https://github.com/suspns?tab=repositories">Browse public repositories</a></noscript>
+</div>
 <section id="contact"><div class="wrap"><h2>Find me on GitHub<span>.</span></h2>
 <div class="actions"><a class="btn primary" href="https://github.com/suspns" target="_blank" rel="noopener noreferrer">Visit @suspns</a></div></div></section>
 </main>

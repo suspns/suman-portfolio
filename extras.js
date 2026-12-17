@@ -66,18 +66,77 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const link=(href,text)=>{const a=el('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a};
  const profile='https://github.com/suspns';
- async function github(){
-   let data={};
-   const cal=q('#calendar'),repos=q('#repos');
-   cal.append(link(profile,'View contribution history on GitHub'));
-   if(!data.projects){try{const res=await fetch('https://api.github.com/users/suspns/repos?sort=pushed&per_page=6',{signal:AbortSignal.timeout(7000)});if(res.ok)data.projects=await res.json()}catch{}}
-   if(Array.isArray(data.projects)){
-     repos.replaceChildren();
-     if(!data.projects.length)repos.append(link(profile+'?tab=repositories','No public repositories yet · Visit GitHub'));
-     for(const repo of data.projects.slice(0,6)){
-       const a=link(profile+'/'+encodeURIComponent(repo.name),'');a.append(el('b',repo.name),el('small',[repo.language,repo.fork?'Fork':'', (repo.stars??repo.stargazers_count??0)+' stars'].filter(Boolean).join(' · ')));repos.append(a)
+ // Display only approved project summaries. GitHub supplies live public metadata.
+ const catalog=[
+  ['relay-chat','Direct messages and group chats built with Flask and Socket.IO.','Python','python','relay'],
+  ['atlasloom','Turn a favorite place into a custom map poster, wallpaper or video.','TypeScript','typescript','atlasloom'],
+  ['tapwing','Control music and launch Android apps with offline voice commands.','Java','java','tapwing'],
+  ['holychat','A messaging pilot with encrypted chats and file sharing.','Python','python','holychat'],
+  ['animehub-web','Browse an anime catalog by genre, release and popularity.','TypeScript','typescript','animehub'],
+  ['paper-itihas','Short films about Indian history told through paper art and animation.','Film','film','itihas'],
+  ['suman-portfolio','The site you’re exploring, with interactive demos and a light and dark theme.','JavaScript','javascript','home']
+ ];
+ const repoList=q('#repos'),filters=[...document.querySelectorAll('[data-visibility]')];
+ let selected='all',publicRepos=null;
+ const icon=id=>{
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   const use=document.createElementNS(svg.namespaceURI,'use');
+   use.setAttribute('href','#repo-'+id);svg.setAttribute('aria-hidden','true');svg.append(use);return svg;
+ };
+ function filterRepos(){
+   for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.visibility===selected));
+   for(const card of repoList.children)card.hidden=selected!=='all'&&card.dataset.access!==selected;
+   repoList.dataset.view=selected;
+ }
+ for(const b of filters)b.onclick=()=>{selected=b.dataset.visibility;filterRepos()};
+ function renderRepos(){
+   const known=new Set(catalog.map(r=>r[0]));
+   const live=new Map((publicRepos||[]).map(r=>[r.name,r]));
+   const rows=catalog.concat([...live.values()].filter(r=>!known.has(r.name)).map(r=>[r.name,r.description||'Open this project on GitHub.',r.language||'Code','code']));
+   const cards=document.createDocumentFragment();
+   let openCount=0;
+   for(const [name,summary,language,logo,project] of rows){
+     const repo=live.get(name);
+     const open=publicRepos===null?name==='relay-chat':!!repo;
+     if(open)openCount++;
+     const access=open?'public':'private';
+     const card=el('li');card.className='repo-card';card.dataset.access=access;
+     const top=el('div');top.className='repo-top';
+     const tech=el('span');tech.className='repo-logo';
+     if(logo==='film'||logo==='code')tech.append(icon(logo));
+     else {const img=el('img');img.alt='';img.src='assets/tech/'+logo+'.svg';tech.append(img)}
+     const badge=el('span',open?'Public':'Private');badge.className='repo-badge';badge.prepend(icon(open?'world':'lock'));
+     top.append(tech,el('strong',name),badge);
+     const bar=el('div');bar.className='repo-meta';
+     bar.append(el('span',language));
+     if(open&&repo){const stars=repo.stars??repo.stargazers_count??0;const stat=el('span',String(stars));stat.prepend(icon('star'));stat.setAttribute('aria-label',stars+' stars');bar.append(stat)}
+     let action;
+     if(open){
+       action=link(profile+'/'+encodeURIComponent(name),'View code');action.append(icon('arrow'));
+       action.setAttribute('aria-label','Open '+name+' on GitHub');
+     }else if(project==='home'){
+       action=el('a','Back to top');action.href='#home';
+     }else if(project){
+       action=el('button','View project');action.onclick=()=>q('#'+project+' h3 button').click();
+       action.setAttribute('aria-label','View '+name+' project');
      }
+     if(action)bar.append(action);
+     card.append(top,el('p',summary),bar);cards.append(card)
    }
+   const counts={all:rows.length,public:openCount,private:rows.length-openCount};
+   for(const b of filters){const n=counts[b.dataset.visibility];b.querySelector('span').textContent=n;b.disabled=!n}
+   if(!counts[selected])selected='all';
+   repoList.replaceChildren(cards);filterRepos()
+ }
+ renderRepos();
+ async function github(){
+   q('#calendar').append(link(profile,'View contribution history on GitHub'));
+   try{
+     const res=await fetch('https://api.github.com/users/suspns/repos?type=owner&sort=pushed&per_page=100',{signal:AbortSignal.timeout(7000)});
+     if(!res.ok)return;
+     const data=await res.json();
+     if(Array.isArray(data)){publicRepos=data.filter(r=>!r.private&&typeof r.name==='string');renderRepos()}
+   }catch{}
  }
  const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();github()}},{rootMargin:'300px'});io.observe(q('.activity'));
 });
