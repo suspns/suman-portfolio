@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="680" viewBox="0 0 540 680">
+  <title>Stylized street grid and river crossings</title>
+  <defs>
+    <pattern id="streets" patternUnits="userSpaceOnUse" width="60" height="40">
+      <path d="M0 0H60V40H0ZM30 0V40M0 10H60M0 20H60M0 30H60" fill="none" stroke="#a8a9a9" stroke-width=".95"/>
+    </pattern>
+    <pattern id="blocks" patternUnits="userSpaceOnUse" width="90" height="90" patternTransform="rotate(27)">
+      <path d="M0 0H90V90H0ZM0 15H90M0 30H90M0 45H90M0 60H90M0 75H90M30 0V90M60 0V90" fill="none" stroke="#878787" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="540" height="680" fill="#080808"/>
+  <g transform="rotate(24 270 340)" stroke="#eee" fill="url(#streets)" stroke-width="2">
+    <path d="M125-170H363V85L383 230L361 410L386 507L300 550L266 683L223 712L195 631L162 415L133 330Z"/>
+    <path fill="url(#blocks)" d="M412-120H720V850H288L310 680L328 605L415 521L398 406L423 291L409 165Z"/>
+    <path d="M70-140H-200V810H150L114 610L88 511L92 350L67 272Z"/>
+    <path d="M227 80H292V262H227Z" fill="#141414"/>
+    <path d="M182-100L196 302L266 452L235 669M-30 385L161 378L360 378L573 372M305 523L495 590M366 462L533 482M331 219L578 226M315 3L502 23M223 580L80 492L-23 505M164 184L-60 202" fill="none" stroke-width="3"/>
+  </g>
+</svg>

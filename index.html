@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06060d">
+<title>Suman Mandal — Web &amp; App Developer</title>
+<meta name="description" content="Explore Suman Mandal’s web and Android projects, from a map poster studio to a hands-free voice assistant. Based in India.">
+<link rel="icon" href="assets/sm.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+<script src="extras.js" defer></script>
+<script src="portfolio.js" defer></script>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><img src="assets/sm.svg" width="108" alt=""></div>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+ <div class="wrap bar">
+ <a class="brand" href="#home" aria-label="Suman Mandal home"><img src="assets/sm.svg" alt="SM" width="65" height="31"></a>
+ <nav id="navigation" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <button id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11A9 9 0 1 0 20 15Z"/></svg></button>
+<a class="btn talk" href="https://github.com/suspns">GitHub</a>
+ <button class="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+<section id="home" aria-label="Introduction">
+ <canvas aria-hidden="true" id="space"></canvas>
+ <div class="wrap hero">
+  <div class="portrait" aria-hidden="true"><img src="assets/orbit.webp" width="1254" height="1254" fetchpriority="high" alt=""></div>
+  <div class="intro">
+   <div class="hello"><button class="avatar" aria-label="View monogram"><img src="assets/sm.svg" alt="Suman Mandal"></button><div><small class="available">Available for work</small>Hello, I'm</div></div>
+   <h1>Suman Mandal<span>.</span></h1>
+   <p class="role">Web &amp; App Developer</p>
+   <p class="lead">I build websites and Android apps, from interactive map editors to voice assistants with on-device speech recognition.</p>
+   <div class="actions">
+    <a class="btn primary" href="#projects"><svg><use href="#grid"/></svg>View projects</a>
+    
+   </div><div class="social"><a href="https://github.com/suspns" target="_blank" rel="noopener noreferrer" aria-label="GitHub @suspns" title="GitHub @suspns"><svg viewBox="0 0 24 24" fill="none"><path d="M8.8 21.7v-3.3c-3.2 1-4.3-1.1-4.6-1.7M15.5 22v-3.8c0-1.2-.4-1.9-1-2.3 3.4-.4 6-1.9 6-6.1 0-1.2-.4-2.4-1.4-3.5.3-1 .3-2.2-.2-3.6-1.4-.1-3 .7-4 1.4-1.9-.5-4-.5-5.9 0C8 3.4 6.4 2.6 5 2.7c-.5 1.4-.5 2.6-.2 3.6a5 5 0 0 0-1.4 3.5c0 4.2 2.6 5.7 6 6.1-.5.4-.7 1.2-.7 2.5"/></svg><span>GitHub</span></a></div>
+  </div>
+  <div class="flight">
+   <a href="#projects"><span class="mouse"></span>Scroll to explore</a>
+   <div class="location"><svg><use href="#pin"/></svg>India <span>·</span> <time>IST</time></div>
+   <button class="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+  </div>
+ </div>
+</section>
+<section class="wrap content" id="projects">
+ <div class="sectiontop">
+ <h2>Selected projects<span>.</span></h2>
+ <div class="filters" role="group" aria-label="Filter projects">
+ <button aria-pressed="true" data-filter="all">All</button><button data-filter="web" aria-pressed="false">Web</button><button data-filter="app" aria-pressed="false">Apps</button><button data-filter="film" aria-pressed="false">Film</button>
+ </div>
+ </div>
+ <div class="projects">
+ <article data-kind="web" id="atlasloom">
+ <div class="cover map" aria-hidden="true">
+ <div class="poster"><b>NEW YORK</b><small>UNITED STATES</small></div>
+ <div class="poster"><b>NEW YORK</b><small>UNITED STATES</small></div>
+ <div class="poster"><b>NEW YORK</b><small>UNITED STATES</small></div>
+ </div>
+ <div class="caption"><div><p>Web app · Map poster studio</p><h3><button>Atlasloom</button></h3></div><svg><use href="#plus"/></svg></div>
+ <template><div class="try"><b>Try a poster theme</b><div><button aria-pressed="true" data-color="navy">Midnight</button><button data-color="ivory">Ivory</button><button data-color="red">Clay</button></div></div><p>Atlasloom turns a place into a print, a wallpaper or an animated keepsake. Start with a city, then make it personal with a date, a photo or a marker on a favorite street.</p><p>I built the editor around a live preview so you can compare themes, adjust the type and try new layouts without losing the previous design.</p><p class="credit">New York map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OpenFreeMap · OpenMapTiles</p><a class="btn primary" href="https://atlasloom.pages.dev/" target="_blank" rel="noopener">Visit Atlasloom</a></template>
+ </article>
+ <article data-kind="app" id="tapwing">
+ <div class="cover wing" aria-hidden="true">
+ <div class="wave"></div>
+ <div class="phone"><div class="notch"></div><div class="appbar">Tapwing <small>Voice on</small></div><div class="orb"><svg viewBox="0 0 60 60"><path d="M12 30 50 10 34 51 28 33Z M28 33 50 10" stroke-width="3"/></svg></div><b>Hey Tapwing</b><small>Say “Hey Tapwing”</small><div class="pill">Stop hands-free session</div><strong>Try a command</strong><small>“Open Clock”</small></div>
+ </div>
+ <div class="caption"><div><p>Android · Voice assistant</p><h3><button>Tapwing</button></h3></div><svg><use href="#plus"/></svg></div>
+ <template><div class="try"><b>Simulate a command</b><div><button data-demo="Opening Clock">Open Clock</button><button data-demo="Music paused">Pause music</button><button data-demo="Music resumed">Resume</button></div><output></output></div><p>Tapwing is a voice and text assistant prototype for Android. Say “Hey Tapwing” followed by a command, or type it in the floating panel when speaking would be inconvenient.</p><p>Hands-free mode processes speech locally. I’m testing a small set of actions like opening the clock, pausing music and searching YouTube. Playback varies by device and app.</p><p class="credit">Prototype 0.3 · Java · Android · Vosk · Interface mockup</p><button class="btn primary" id="apk">Download Android APK · 94 MB</button><p class="credit">Test build for Android 8+. Hands-free controls use the microphone and Android Accessibility. Review the permissions before enabling them.</p><output id="progress"></output></template>
+ </article>
+ <article data-kind="web app" id="holychat">
+ <div class="cover chat" aria-hidden="true"><div><img src="assets/chat.png" alt="" loading="lazy"><img src="assets/chat.png" alt="" loading="lazy"></div></div>
+ <div class="caption"><div><p>Web &amp; Android · Messaging pilot</p><h3><button>HolyChat</button></h3></div><svg><use href="#plus"/></svg></div>
+ <template><div class="try"><b>Explore the pilot screens</b><div><button data-screen="left">Vault</button><button data-screen="center">Inbox</button><button data-screen="right">Chat</button></div></div><p>HolyChat is a local messaging pilot. Two test profiles can compare safety numbers, exchange encrypted messages and share attachments.</p><p>I focused on the first conversation, from creating a local vault to confirming the other person’s identity. The pilot is designed for testing with fictional data and hasn’t been independently audited.</p><p class="credit">Progressive web app · Capacitor · Android</p></template>
+ </article>
+ <article data-kind="web" id="animehub">
+ <div class="cover animehub" aria-hidden="true">
+  <svg viewBox="0 0 600 368" preserveAspectRatio="xMidYMid slice">
+   <defs><linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#352768"/><stop offset=".52" stop-color="#ed6786"/><stop offset=".78" stop-color="#ffb877"/><stop offset="1" stop-color="#f7a8cf"/></linearGradient></defs>
+   <path fill="url(#twilight)" d="M0 0h600v368H0z"/><circle cx="422" cy="135" r="80" fill="#ffe6ae"/>
+   <path fill="#f9a796" opacity=".8" d="M322 151l156-6 66-6-32 9 42 3zm-47-41 67-8 15 3 60 3z"/>
+   <path fill="#883e80" d="M0 183l145 40 96-18 97-45 16 6 19-11 80 46 147-57v224H0Z"/>
+   <path fill="#512f69" d="M0 205l163-7 37 11 88 6 97 35 46-27 70-17 99-45v207H0Z"/>
+   <path fill="#35224e" d="M0 220l194 21 98 50 182-43 126-41v161H0Z"/>
+   <path fill="#17152e" d="M0 213l40 15 13-12 18 11 104 34 94 52 73 7 87-17 171-62v127H0Z"/>
+   <g fill="#1d1634"><path d="M345 160q85 20 176-7l-11 17q-76 19-156 4zM357 187l151-5-1 9-151 5zM372 168h12l-6 139-16 3zm109 0 12-4 10 125-16 2zm-57 1h12v20h-12z"/><path d="M342 314l67-26 126-7 65-33v120H0v-30Z"/></g>
+   <g fill="none" stroke="#201833" stroke-width="2.4"><path d="M256 81l8 3 6-6m-37 15 7 3 5-5m53-21 8 4 5-6"/></g>
+  </svg><div><b>Anime<span>Hub</span></b><small>Discover anime</small></div>
+ </div>
+ <div class="caption"><div><p>Web app · Anime discovery</p><h3><button>AnimeHub</button></h3></div><svg><use href="#plus"/></svg></div>
+ <template><p>AnimeHub is a catalog prototype for browsing anime by genre. A featured banner introduces a title, while horizontal rows group new releases, trending shows and genre picks.</p><p>I used sample data to test the browsing experience before connecting a live catalog.</p><p class="credit">React · TypeScript · Vite</p></template>
+ </article>
+ <article data-kind="web" id="relay">
+ <div class="cover relay" aria-hidden="true"><div class="relay-window">
+   <div class="relay-top"><i></i><b>Design team</b><span>•••</span></div>
+   <div class="relay-message">How’s the new layout?</div><div class="relay-message reply">Ready for a preview!</div>
+   <div class="relay-typing"><i></i><i></i><i></i></div></div>
+ </div>
+ <div class="caption"><div><p>Web app · Real-time messaging</p><h3><button>Relay Chat</button></h3></div><svg><use href="#plus"/></svg></div>
+ <template><p>Relay Chat brings direct messages and group conversations into one browser window. People can create an account, sign in and send messages without refreshing the page.</p><p>Flask manages accounts and conversation data. Socket.IO delivers new messages as they arrive.</p><p class="credit">Python · Flask · Socket.IO · SQLAlchemy</p><a class="btn primary" href="https://github.com/suspns/relay-chat" target="_blank" rel="noopener noreferrer">View code on GitHub</a></template>
+ </article>
+ <article data-kind="film" id="itihas">
+ <div class="cover film" aria-hidden="true"><div><small>PAPER ITIHAS</small><b>Ashoka<br>&amp; Kalinga</b></div><div class="play"><svg><use href="#play"/></svg></div></div>
+ <div class="caption"><div><p>Short film · 30 seconds</p><h3><button>Paper Itihas</button></h3></div><svg><use href="#play"/></svg></div>
+ <template><p>What did victory cost Ashoka? This 30-second episode uses a moving map, layered paper textures and excerpts from Ashoka’s story to explore the aftermath of the Kalinga war.</p><p class="credit">Indian history · Paper-cut animation · Vertical video</p></template>
+ </article>
+ </div>
+</section>
+<section class="wrap content about" id="about"><div><h2>About me<span>.</span></h2><p>I’m Suman Mandal, a web and Android developer based in India. I design and build interactive tools, with a focus on making complex features easy to use.</p><p>For Atlasloom, I built a live editor that turns locations into custom map posters. With Tapwing, I’m exploring how voice commands can simplify app navigation and media playback. I also produce short documentaries on Indian history through Paper Itihas.</p></div>
+ <div class="skills"><details open><summary>Web development<svg><use href="#plus"/></svg></summary><p>Responsive interfaces, interactive maps, browser-based design tools and progressive web apps.</p></details><details><summary>Android development<svg><use href="#plus"/></svg></summary><p>Java, Android intents, on-device speech recognition with Vosk and app prototypes built with Capacitor.</p></details><details><summary>Visual storytelling<svg><use href="#plus"/></svg></summary><p>Short documentaries, paper-cut animation and video editing for vertical screens.</p></details></div>
+</section>
+<div class="wrap tools" aria-label="Technology stack"><h3 id="tools-heading">Languages &amp; tools</h3><div id="stack" role="group" aria-labelledby="tools-heading"></div><p id="explain" aria-live="polite"></p></div>
+<div class="wrap activity"><div class="sectiontop"><h2>On GitHub<span>.</span></h2><a class="btn" target="_blank" rel="noopener" href="https://github.com/suspns">@suspns</a></div><div id="calendar"></div><div id="repos"><a href="https://github.com/suspns?tab=repositories">Browse public repositories</a></div></div>
+<section id="contact"><div class="wrap"><h2>Find me on GitHub<span>.</span></h2>
+<div class="actions"><a class="btn primary" href="https://github.com/suspns" target="_blank" rel="noopener noreferrer">Visit @suspns</a></div></div></section>
+</main>
+<footer class="wrap"><a href="#home" aria-label="Suman Mandal home"><img src="assets/sm.svg" alt="SM" width="48"></a><span>© 2026 Suman Mandal</span><a href="#home">Back to top</a></footer>
+<dialog aria-labelledby="project-title"><form method="dialog"><button class="close" aria-label="Close project"><svg><use href="#x"/></svg></button></form><div class="detail"></div></dialog>
+<div role="status" class="toast"></div>
+</body></html>
