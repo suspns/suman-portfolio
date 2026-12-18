@@ -1,6 +1,8 @@
 # Suman Mandal · Web & App Developer
 
-Static portfolio with six project showcases, interactive previews, a technology explorer, public repository activity, and dark and light themes.
+Static portfolio with seven project showcases, interactive previews, a technology explorer, public repository activity, and dark and light themes.
+
+Featured project · [Maple Pond](https://maple-pond.vercel.app/), an interactive 3D garden built with JavaScript and Canvas.
 
 ## Preview
 

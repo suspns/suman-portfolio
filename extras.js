@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const profile='https://github.com/suspns';
  // Display only approved project summaries. GitHub supplies live public metadata.
  const catalog=[
+  ['maple-pond','Feed the koi, dive underwater and change the weather in an interactive voxel garden.','JavaScript','javascript','maple-pond'],
   ['relay-chat','Direct messages and group chats built with Flask and Socket.IO.','Python','python','relay'],
   ['atlasloom','Turn a favorite place into a custom map poster, wallpaper or video.','TypeScript','typescript','atlasloom'],
   ['tapwing','Control music and launch Android apps with offline voice commands.','Java','java','tapwing'],
